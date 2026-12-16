@@ -113,7 +113,7 @@ ZSTD_match4Found_cmov(const BYTE* currentPtr, const BYTE* base, U32 matchIdx, U3
      */
     if (MEM_read32(currentPtr) != MEM_read32(mvalAddr)) return 0;
     /* force ordering of these tests, which matters once the function is inlined, as they become branches */
-#if defined(__GNUC__)
+#if defined(__GNUC__) || defined(__clang__)  /* clang-cl defines __clang__ but not __GNUC__ */
     __asm__("");
 #endif
     return matchIdx >= idxLowLimit;
